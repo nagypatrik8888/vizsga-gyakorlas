@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="minimuhely.css">
+    <title>MiniMűhely</title>
+</head>
+<body>
+    <header>
+        <h1>MiniMűhely</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Kezdőlap</a></li>
+                <li><a href="#workshopok">Workshopok</a></li>
+                <li><a href="#">Jelentkezés</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<section class="hero">
+  <h2>Üdvözöllek az oldalamon!</h2>
+  <p>Fedezd fel a kreatív oldalad! Válassz workshopot, tanulj új dolgokat, és készíts valamit saját kezűleg.</p>
+  <a href="#workshopok" class="gomb">Tovább</a>
+</section>
+
+<section id="workshopok" class="workshopok">
+  <h2>Workshopok</h2>
+
+  <div class="szuro-gombok">
+    <button class="szuro active" data-szuro="osszes">Összes</button>
+    <button class="szuro" data-szuro="programozas">Programozás</button>
+    <button class="szuro" data-szuro="muveszet">Művészet</button>
+    <button class="szuro" data-szuro="design">Design</button>
+    <button class="szuro" data-szuro="business">Business</button>
+  </div>
+
+  <div class="workshop-kartyak">
+
+    <div class="workshop-kartya" data-kategoria="programozas">
+      <h3>Weboldal készítés alapok</h3>
+      <p class="kategoria">Kategória: Webfejlesztés</p>
+      <p>Megtanulod a HTML és CSS alapjait, és elkészíted az első saját weboldaladat.</p>
+      <p><strong>Időtartam:</strong> 3 óra</p>
+      <p><strong>Ár:</strong> 9 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="Weboldal készítés alapok">
+  Jelentkezem
+</a>
+    </div>
+
+    <div class="workshop-kartya" data-kategoria="programozas">
+      <h3>JavaScript kezdőknek</h3>
+      <p class="kategoria">Kategória: Programozás</p>
+      <p>Interaktív weboldalak készítése egyszerű JavaScript példákon keresztül.</p>
+      <p><strong>Időtartam:</strong> 4 óra</p>
+      <p><strong>Ár:</strong> 12 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="JavaScript kezdőknek">
+  Jelentkezem
+</a>
+    </div>
+
+    <div class="workshop-kartya" data-kategoria="design">
+      <h3>UI/UX design alapok</h3>
+      <p class="kategoria">Kategória: Design</p>
+      <p>Megismered a felhasználóbarát felületek tervezésének alapelveit.</p>
+      <p><strong>Időtartam:</strong> 2 óra</p>
+      <p><strong>Ár:</strong> 7 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="UI/UX design alapok">
+  Jelentkezem
+</a>
+    </div>
+
+    <div class="workshop-kartya" data-kategoria="muveszet">
+      <h3>Fotózás telefonnal</h3>
+      <p class="kategoria">Kategória: Kreatív</p>
+      <p>Tippek és technikák jobb képek készítéséhez okostelefonnal.</p>
+      <p><strong>Időtartam:</strong> 2,5 óra</p>
+      <p><strong>Ár:</strong> 6 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="Fotózás telefonnal">
+  Jelentkezem
+</a>
+    </div>
+
+    <div class="workshop-kartya" data-kategoria="business">
+      <h3>Vállalkozás indítás alapok</h3>
+      <p class="kategoria">Kategória: Üzlet</p>
+      <p>Áttekintjük, hogyan lehet egy ötletből működő vállalkozást építeni.</p>
+      <p><strong>Időtartam:</strong> 5 óra</p>
+      <p><strong>Ár:</strong> 14 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="Vállalkozás indítás alapok">
+  Jelentkezem
+</a>
+    </div>
+
+    <div class="workshop-kartya" data-kategoria="business">
+      <h3>Prezentációs technikák</h3>
+      <p class="kategoria">Kategória: Kommunikáció</p>
+      <p>Megtanulod, hogyan adj elő magabiztosan és érthetően közönség előtt.</p>
+      <p><strong>Időtartam:</strong> 3 óra</p>
+      <p><strong>Ár:</strong> 8 990 Ft</p>
+      <a href="#jelentkezes" class="gomb jelentkezes-gomb" data-workshop="Prezentációs technikák">
+  Jelentkezem
+</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="jelentkezes" class="jelentkezes">
+  <h2>Jelentkezési űrlap</h2>
+
+  <p id="kivalasztott-szoveg">Még nem választottál workshopot.</p>
+
+  <form id="jelentkezes-urlap">
+    <label for="workshop">Kiválasztott workshop:</label>
+    <input type="text" id="workshop" name="workshop" readonly>
+
+    <label for="nev">Név:</label>
+    <input type="text" id="nev" name="nev" placeholder="Add meg a neved">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Add meg az email címed">
+
+    <button type="submit" class="gomb">Jelentkezés elküldése</button>
+
+    <p id="uzenet"></p>
+  </form>
+</section>
+
+
+<script src="minimuhely.js"></script>
+</body>
+</html>
