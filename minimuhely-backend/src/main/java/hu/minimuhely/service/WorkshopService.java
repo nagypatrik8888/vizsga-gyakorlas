@@ -75,4 +75,54 @@ public class WorkshopService {
     public List<Workshop> getAllWorkshops() {
         return workshops;
     }
+
+    public Workshop getWorkshopById(Long id) {
+        for (Workshop workshop : workshops) {
+            if (workshop.getId().equals(id)) {
+                return workshop;
+            }
+        }
+
+        return null;
+    }
+    public List<String> getCategories() {
+        List<String> categories = new ArrayList<>();
+
+        for (Workshop workshop : workshops) {
+            if (!categories.contains(workshop.getCategory())) {
+                categories.add(workshop.getCategory());
+            }
+        }
+
+        return categories;
+    }
+
+    public List<Workshop> getWorkshopsByCategory(String category) {
+        List<Workshop> result = new ArrayList<>();
+
+        for (Workshop workshop : workshops) {
+            if (workshop.getCategory().equalsIgnoreCase(category)) {
+                result.add(workshop);
+            }
+        }
+
+        return result;
+    }
+
+    public List<Workshop> searchWorkshops(String search) {
+        List<Workshop> result = new ArrayList<>();
+        String searchLower = search.toLowerCase();
+
+        for (Workshop workshop : workshops) {
+            String nameLower = workshop.getName().toLowerCase();
+            String descriptionLower = workshop.getDescription().toLowerCase();
+
+            if (nameLower.contains(searchLower)
+                    || descriptionLower.contains(searchLower)) {
+                result.add(workshop);
+            }
+        }
+
+        return result;
+    }
 }
