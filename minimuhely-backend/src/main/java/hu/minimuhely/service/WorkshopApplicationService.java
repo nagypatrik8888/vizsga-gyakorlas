@@ -20,7 +20,7 @@ public class WorkshopApplicationService {
 
     public WorkshopApplication saveApplication(WorkshopApplication application) {
         if (workshopService.getWorkshopById(application.getWorkshopId()) == null) {
-            throw new IllegalArgumentException("Nem letezo workshop.");
+            throw new IllegalArgumentException("Nem létező workshop.");
         }
 
         return applicationRepository.save(application);

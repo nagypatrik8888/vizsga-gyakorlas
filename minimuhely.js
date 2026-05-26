@@ -28,10 +28,14 @@ const urlap = document.getElementById("jelentkezes-urlap");
 const nevInput = document.getElementById("nev");
 const emailInput = document.getElementById("email");
 const uzenet = document.getElementById("uzenet");
+const kuldesGomb = urlap.querySelector("button[type='submit']");
+const applicationApiUrl = "http://localhost:8080/api/applications";
+let kivalasztottWorkshopId = null;
 
 jelentkezesGombok.forEach(gomb => {
   gomb.addEventListener("click", () => {
     const workshopNeve = gomb.dataset.workshop;
+    kivalasztottWorkshopId = Number(gomb.dataset.workshopId);
 
     workshopInput.value = workshopNeve;
     kivalasztottSzoveg.textContent = "Kiválasztott workshop: " + workshopNeve;
@@ -41,12 +45,11 @@ jelentkezesGombok.forEach(gomb => {
   });
 });
 
-urlap.addEventListener("submit", function(event) {
+urlap.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const nev = nevInput.value.trim();
   const email = emailInput.value.trim();
-  const workshop = workshopInput.value.trim();
 
   uzenet.className = "";
 
@@ -68,15 +71,48 @@ urlap.addEventListener("submit", function(event) {
     return;
   }
 
-  if (workshop === "") {
+  if (kivalasztottWorkshopId === null) {
     uzenet.textContent = "Kérlek, válassz ki egy workshopot!";
     uzenet.classList.add("hiba");
     return;
   }
 
-  uzenet.textContent = "Köszönjük a jelentkezést! Hamarosan felvesszük veled a kapcsolatot.";
-  uzenet.classList.add("siker");
+  kuldesGomb.disabled = true;
 
-  nevInput.value = "";
-  emailInput.value = "";
+  try {
+    const response = await fetch(applicationApiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name: nev,
+        email: email,
+        workshopId: kivalasztottWorkshopId
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      const hibak = data.errors ? Object.values(data.errors).join(" ") : "A jelentkezést nem sikerült elküldeni.";
+      uzenet.textContent = hibak;
+      uzenet.classList.add("hiba");
+      return;
+    }
+
+    uzenet.textContent = "Köszönjük a jelentkezést! Hamarosan felvesszük veled a kapcsolatot.";
+    uzenet.classList.add("siker");
+
+    nevInput.value = "";
+    emailInput.value = "";
+    workshopInput.value = "";
+    kivalasztottWorkshopId = null;
+    kivalasztottSzoveg.textContent = "Még nem választottál workshopot.";
+  } catch (error) {
+    uzenet.textContent = "A backend nem érhető el. Indítsd el a Spring Boot alkalmazást.";
+    uzenet.classList.add("hiba");
+  } finally {
+    kuldesGomb.disabled = false;
+  }
 });

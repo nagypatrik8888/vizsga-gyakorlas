@@ -1,13 +1,16 @@
 package hu.minimuhely.controller;
 
 import hu.minimuhely.model.Workshop;
-import org.springframework.web.bind.annotation.RequestParam;
 import hu.minimuhely.service.WorkshopService;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -37,11 +40,14 @@ public class WorkshopController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Workshop> getWorkshopById(@PathVariable Long id) {
+    public ResponseEntity<?> getWorkshopById(@PathVariable Long id) {
         Workshop workshop = workshopService.getWorkshopById(id);
 
         if (workshop == null) {
-            return ResponseEntity.notFound().build();
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("success", false);
+            response.put("message", "Nem létező workshop.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         }
 
         return ResponseEntity.ok(workshop);

@@ -18,18 +18,18 @@ public class WorkshopApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "A nev megadasa kotelezo.")
-    @Size(min = 2, message = "A nev legalabb 2 karakter legyen.")
+    @NotBlank(message = "A név megadása kötelező.")
+    @Size(min = 2, message = "A név legalább 2 karakter legyen.")
     private String name;
 
-    @NotBlank(message = "Az email cim megadasa kotelezo.")
-    @Email(message = "Ervenyes email cim megadasa kotelezo.")
+    @NotBlank(message = "Az email cím megadása kötelező.")
+    @Email(message = "Érvényes email cím megadása kötelező.")
     private String email;
 
-    @NotNull(message = "A workshop kivalasztasa kotelezo.")
+    @NotNull(message = "A workshop kiválasztása kötelező.")
     private Long workshopId;
 
-    @Size(max = 500, message = "Az uzenet legfeljebb 500 karakter lehet.")
+    @Size(max = 500, message = "Az üzenet legfeljebb 500 karakter lehet.")
     private String message;
 
     private LocalDateTime createdAt;

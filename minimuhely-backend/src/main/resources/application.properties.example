@@ -1,0 +1,12 @@
+spring.application.name=minimuhely-backend
+
+# MAMP alapertelmezett MySQL portja Windows alatt gyakran 8889.
+spring.datasource.url=jdbc:mysql://127.0.0.1:8889/minimuhely?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Europe/Budapest&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=IDE_IRD_A_MAMP_MYSQL_JELSZOT
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
